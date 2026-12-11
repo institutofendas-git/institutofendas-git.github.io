@@ -21,7 +21,11 @@ header span{color:#F2E4CB;font-size:13px;letter-spacing:.08em;text-transform:upp
 main{max-width:720px;margin:0 auto;padding:28px var(--pad) 60px}
 h1{font:700 clamp(30px,7vw,46px)/1.05 'Syne',sans-serif;color:var(--escuro);margin:0 0 10px;letter-spacing:-.02em}
 h1 em{font-style:normal;color:var(--vermelho)}
-.lead{margin:0 0 24px;font-size:17px}
+.lead{margin:0 0 18px;font-size:17px}
+.tipo{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--papel);border-radius:999px;padding:6px;box-shadow:0 1px 0 var(--linha),0 10px 30px rgba(39,20,22,.06);margin:0 0 18px}
+.tipo button{appearance:none;border:0;border-radius:999px;background:transparent;color:var(--vinho);font:700 16px/1 'Syne',sans-serif;padding:14px 10px;cursor:pointer}
+.tipo button[aria-pressed=true]{background:var(--vinho);color:#fff}
+.tipo button:disabled{opacity:.4;cursor:default}
 .card{background:var(--papel);border-radius:14px;padding:20px;box-shadow:0 1px 0 var(--linha),0 10px 30px rgba(39,20,22,.06);margin-bottom:18px}
 label.rot{display:block;font-weight:700;color:var(--escuro);margin-bottom:8px}
 .linha{display:flex;gap:10px}
@@ -36,25 +40,40 @@ input[type=url]:focus{outline:none;border-color:var(--vinho);box-shadow:0 0 0 3p
 .arquivo{display:block;text-align:center;border:1.5px dashed var(--bege);border-radius:10px;padding:14px;cursor:pointer;color:var(--vinho);font-weight:700}
 .arquivo input{display:none}
 .msg{margin:12px 0 0;font-size:15px}
+.msg:empty{margin:0}
 .msg.erro{color:#B81E1E}
 .escolha{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .escolha button{all:unset;cursor:pointer;width:96px;aspect-ratio:1;border-radius:8px;background:#000 center/cover;box-shadow:0 0 0 2px transparent}
 .escolha button[aria-pressed=true]{box-shadow:0 0 0 3px var(--vermelho)}
 .prev{position:relative;background:#000;border-radius:10px;overflow:hidden}
 .prev video{display:block;width:100%;max-height:60vh;object-fit:contain}
-.trecho{margin-top:14px}
+.prev .so-audio{display:none;color:#F2E4CB;text-align:center;padding:38px 16px;font-weight:700;letter-spacing:.04em}
+.prev.audio video{height:0}
+.prev.audio .so-audio{display:block}
+.som{position:absolute;right:10px;bottom:10px;border:0;border-radius:999px;background:rgba(39,20,22,.82);color:#fff;font:700 14px/1 'Syne',sans-serif;padding:10px 14px;cursor:pointer}
+.modos{display:grid;gap:10px;margin-top:16px}
+.modos label{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--linha);border-radius:10px;padding:12px 14px;cursor:pointer;background:#fff}
+.modos label:has(input:checked){border-color:var(--vinho);box-shadow:0 0 0 3px rgba(117,10,33,.10)}
+.modos input{accent-color:var(--vermelho);margin-top:4px}
+.modos b{display:block;color:var(--escuro)}
+.modos small{display:block;font-size:14px;color:var(--verde)}
+.modos label[aria-disabled=true]{opacity:.45;pointer-events:none}
+.trecho{margin-top:16px}
 .trecho .info{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.trecho .info+input{margin-bottom:12px}
 input[type=range]{width:100%;accent-color:var(--vermelho)}
 .aviso{background:#FBE7E2;color:var(--vinho);border-radius:8px;padding:10px 12px;font-size:14px;margin:12px 0 0}
-.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
 .opcoes label{font-size:14px;font-weight:700;color:var(--escuro)}
 .opcoes select{width:100%;margin-top:4px;font:inherit;font-size:16px;padding:10px;border-radius:8px;border:1.5px solid var(--linha);background:#fff;color:var(--escuro)}
 .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .barra{height:8px;background:var(--linha);border-radius:99px;overflow:hidden;margin-top:14px}
-.barra i{display:block;height:100%;width:0;background:var(--vermelho);transition:width .15s}
+.barra i{display:block;height:100%;width:0;background:var(--vermelho);transition:width .15s linear}
 .resultado{text-align:center}
 .resultado .gif{display:inline-block;max-width:100%;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:10px;padding:8px}
 .resultado img{display:block;max-width:100%;height:auto;-webkit-touch-callout:default;user-select:auto}
+.resultado video{display:block;margin:0 auto;max-width:100%;max-height:50vh;background:#000;border-radius:10px}
+.resultado audio{width:100%}
 .peso{font-size:13px;color:var(--verde);margin-top:8px}
 .passos{text-align:left;margin:16px 0 0;padding:14px 16px 14px 34px;background:var(--creme);border-radius:10px;font-size:15px}
 .passos li{margin:4px 0}
@@ -62,13 +81,19 @@ input[type=range]{width:100%;accent-color:var(--vermelho)}
 [hidden]{display:none!important}
 footer{text-align:center;font-size:13px;color:var(--verde);padding:0 var(--pad) 30px}
 @media(min-width:700px){.opcoes{grid-template-columns:1fr 1fr 1fr}}
+#opcoes-video{grid-template-columns:1fr}
 </style>
 </head>
 <body>
 <header><div class="in"><img src="logo.svg" alt="Instituto Fendas"><span>figurinhas</span></div></header>
 <main>
   <h1>Criador de <em>figurinhas</em></h1>
-  <p class="lead">Cole o link de um post do X (Twitter) com vídeo ou GIF. A gente transforma em GIF de até 6 segundos, pronto para virar figurinha no WhatsApp.</p>
+  <p class="lead" id="lead"></p>
+
+  <div class="tipo" role="group" aria-label="Tipo de figurinha">
+    <button type="button" id="t-mudo" aria-pressed="true">Sem som</button>
+    <button type="button" id="t-som" aria-pressed="false">Com som</button>
+  </div>
 
   <section class="card" id="entrada">
     <label class="rot" for="link">Link do post</label>
@@ -77,42 +102,73 @@ footer{text-align:center;font-size:13px;color:var(--verde);padding:0 var(--pad) 
       <button class="btn" id="buscar" type="submit">Buscar</button>
     </form>
     <div class="ou">ou</div>
-    <label class="arquivo">Enviar um vídeo do celular<input type="file" id="arquivo" accept="video/*"></label>
+    <label class="arquivo"><span id="arquivo-txt">Enviar um vídeo do celular</span><input type="file" id="arquivo" accept="video/*"></label>
     <p class="msg" id="msg" role="status"></p>
     <div class="escolha" id="escolha" hidden></div>
   </section>
 
   <section class="card" id="editor" hidden>
-    <div class="prev"><video id="video" muted playsinline loop></video></div>
-    <div class="trecho" id="trecho">
-      <div class="info"><span id="trecho-txt"></span><span id="dur-txt"></span></div>
-      <input type="range" id="inicio" min="0" max="0" step="0.1" value="0" aria-label="Começo do trecho">
+    <div class="prev" id="prev">
+      <video id="video" muted playsinline loop></video>
+      <div class="so-audio">♪ arquivo de áudio</div>
+      <button class="som" id="som" type="button">🔇 Ouvir</button>
     </div>
-    <p class="aviso" id="aviso-corte" hidden>O vídeo tem mais de 6 segundos. A figurinha fica só com o trecho de 6 segundos escolhido acima, porque com mais que isso o WhatsApp manda como vídeo.</p>
-    <div class="opcoes">
+    <p class="aviso" id="sem-som" hidden>Esse vídeo não tem som. Dá para fazer a figurinha de vídeo mesmo assim e escolher um áudio no próprio WhatsApp.</p>
+
+    <div class="modos" id="modos-som" role="radiogroup" aria-label="Figurinha com som">
+      <label id="l-video"><input type="radio" name="modo" value="video" checked><span><b>Vídeo com som</b><small>Até 5 segundos. O WhatsApp usa o som do próprio vídeo.</small></span></label>
+      <label id="l-audio"><input type="radio" name="modo" value="audio"><span><b>Só o som, para pôr numa foto</b><small>Até 10 segundos. Você escolhe a foto no WhatsApp e coloca esse áudio nela.</small></span></label>
+    </div>
+
+    <div class="trecho">
+      <div class="info"><span>Começo</span><span id="trecho-txt"></span></div>
+      <input type="range" id="inicio" min="0" max="0" step="0.1" value="0" aria-label="Começo do trecho">
+      <div class="info"><span>Duração</span><span id="dur-txt"></span></div>
+      <input type="range" id="duracao" min="0.5" max="6" step="0.1" value="6" aria-label="Duração do trecho">
+    </div>
+
+    <div class="opcoes" id="opcoes-gif">
       <label>Tamanho<select id="tamanho"><option value="320">Pequeno (leve)</option><option value="400" selected>Médio</option><option value="512">Grande</option></select></label>
       <label>Movimento<select id="fps"><option value="8">Econômico</option><option value="12" selected>Normal</option><option value="15">Suave</option></select></label>
     </div>
+    <div class="opcoes" id="opcoes-video">
+      <label>Formato<select id="formato"><option value="orig" selected>Original</option><option value="quad">Quadrado</option></select></label>
+    </div>
+
     <div class="acoes"><button class="btn" id="gerar" type="button">Criar figurinha</button></div>
     <div class="barra" id="barra" hidden><i></i></div>
+    <p class="msg" id="msg2" role="status"></p>
   </section>
 
   <section class="card resultado" id="resultado" hidden>
-    <div class="gif"><img id="gif" alt="Figurinha pronta"></div>
+    <div class="gif" id="saida-gif"><img id="gif" alt="Figurinha pronta"></div>
+    <video id="saida-video" controls playsinline hidden></video>
+    <audio id="saida-audio" controls hidden></audio>
     <p class="peso" id="peso"></p>
-    <ol class="passos">
+    <ol class="passos" id="passos-gif">
       <li><b>No iPhone:</b> toque e segure na figurinha acima e escolha <b>Copiar</b>.</li>
       <li>No WhatsApp, abra a conversa, toque e segure no campo de mensagem e escolha <b>Colar</b>. Ela vai como figurinha.</li>
       <li>No Android ou no computador, use <b>Baixar</b> e mande o arquivo.</li>
     </ol>
+    <ol class="passos" id="passos-video" hidden>
+      <li>Toque em <b>Salvar</b> e escolha <b>Salvar vídeo</b>. No Android ou no computador, use <b>Baixar</b>.</li>
+      <li>No WhatsApp, abra a conversa, toque no ícone de figurinhas e em <b>Criar figurinha</b>.</li>
+      <li>Escolha o vídeo, toque no <b>ícone de onda sonora</b> no alto da tela e mantenha o som original.</li>
+    </ol>
+    <ol class="passos" id="passos-audio" hidden>
+      <li>Toque em <b>Salvar</b> e escolha <b>Salvar em Arquivos</b>. No Android ou no computador, use <b>Baixar</b>.</li>
+      <li>No WhatsApp, abra a conversa, toque no ícone de figurinhas e em <b>Criar figurinha</b>.</li>
+      <li>Escolha a foto, toque no <b>ícone de onda sonora</b> no alto da tela e escolha esse arquivo de áudio.</li>
+    </ol>
+    <p class="peso" id="nota-som" hidden>Se o ícone de onda sonora não aparecer, o recurso ainda não chegou ao seu WhatsApp. Atualize o app e tente de novo mais tarde.</p>
     <div class="acoes" style="justify-content:center">
-      <a class="btn" id="baixar" download="figurinha-fendas.gif">Baixar</a>
-      <button class="btn esc" id="compartilhar" type="button" hidden>Compartilhar</button>
+      <button class="btn esc" id="compartilhar" type="button" hidden>Salvar</button>
+      <a class="btn" id="baixar">Baixar</a>
       <button class="btn sec" id="nova" type="button">Fazer outra</button>
     </div>
   </section>
 </main>
-<footer>Instituto Fendas · uso interno. Os vídeos são processados no seu próprio aparelho.<br>Quer figurinha com som? <a href="../figurinhas-som/" style="color:var(--vinho)">Figurinhas com som</a></footer>
+<footer>Instituto Fendas · uso interno. Os arquivos são processados no seu próprio aparelho.</footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>

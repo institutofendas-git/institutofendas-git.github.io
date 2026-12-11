@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /_fonte/
 Disallow: /figurinhas/
-Disallow: /figurinhas-som/
 Sitemap: https://institutofendas.com.br/sitemap.xml
